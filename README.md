@@ -32,21 +32,15 @@ Its goal is to build a structured collection of knowledge that promotes conceptu
 
 Real cards from the deck, one per core area. Each one asks you to interpret, predict or diagnose rather than recite a definition. Cards are written in Spanish.
 
-### 1. Biostatistics: interpreting p-values
+### 1. Biostatistics: confidence intervals
 
-Con p = 0,03, ¿cuáles de estas afirmaciones son **falsas**?
-- (a) H0 tiene un 3 % de probabilidad de ser cierta.
-- (b) Hay 97 % de probabilidad de que el efecto sea real.
-- (c) El efecto es grande.
-- (d) El resultado se replicará con 97 % de probabilidad.
+Diferencia tratado − control = 8 unidades, IC 95 % [−1; 17]. ¿Qué concluyes?
 
-**Respuesta:** **Todas son falsas.**
+**Respuesta:** Los datos son compatibles desde ningún efecto (o ligeramente negativo) hasta un efecto grande positivo: resultado impreciso, no «sin efecto». Hace falta más información (mayor n o menos ruido).
 
-**Explicación:** El p-value se calcula **suponiendo** H0: es P(datos extremos | H0), no P(H0 | datos). Tampoco mide el tamaño del efecto ni la replicabilidad. Un sesgo o confusor también puede dar p pequeños.
+##### **English terms:** Estimation, Imprecision. 
 
-##### **English terms:** P-value misinterpretation. 
-
-##### **Source:** Wasserstein RL, Lazar NA. 2016. The ASA statement on p-values. Am Stat 70:129. [doi:10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108) · Greenland S et al. 2016. Statistical tests, P values, confidence intervals, and power. Eur J Epidemiol 31:337. [doi:10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)
+##### **Source:** Greenland S et al. 2016. Statistical tests, P values, confidence intervals, and power. Eur J Epidemiol 31:337. [doi:10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3) · Altman DG, Bland JM. 1995. Absence of evidence is not evidence of absence. BMJ 311:485. [doi:10.1136/bmj.311.7003.485](https://doi.org/10.1136/bmj.311.7003.485)
 
 ### 2. Probability: the Central Limit Theorem
 
