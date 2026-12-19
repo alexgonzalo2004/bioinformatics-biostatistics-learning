@@ -10,6 +10,10 @@ This project is a personal learning initiative developed alongside my training i
 
 Its goal is to build a structured collection of knowledge that promotes conceptual understanding, statistical reasoning and practical problem-solving through active recall and spaced repetition.
 
+## Preview
+
+![Anki deck preview](assets/anki-deck-preview.png)
+
 ## Language
 
 **Flashcards:** Spanish (Español).
