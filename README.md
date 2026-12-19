@@ -1,3 +1,5 @@
+![Bioinformatics & Biostatistics](assets/banner.webp)
+
 # Bioinformatics & Biostatistics Knowledge Base
 
 An evolving Anki knowledge base focused on biostatistics, bioinformatics, scientific programming and biomedical applications.
