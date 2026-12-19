@@ -44,7 +44,7 @@ Real cards from the deck, one per core area. Each one asks you to interpret, pre
 
 **Why:** El p-value se calcula **suponiendo** H0: es P(datos extremos | H0), no P(H0 | datos). Tampoco mide el tamaño del efecto ni la replicabilidad. Un sesgo o confusor también puede dar p pequeños.
 
-**English terms:** P-value misinterpretation. **Source:** Wasserstein RL, Lazar NA. 2016. The ASA statement on p-values. Am Stat 70:129. [doi:10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108) · Greenland S et al. 2016. Statistical tests, P values, confidence intervals, and power. Eur J Epidemiol 31:337. [doi:10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)
+##### **English terms:** P-value misinterpretation. **Source:** Wasserstein RL, Lazar NA. 2016. The ASA statement on p-values. Am Stat 70:129. [doi:10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108) · Greenland S et al. 2016. Statistical tests, P values, confidence intervals, and power. Eur J Epidemiol 31:337. [doi:10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)
 
 ### 2. Probability: the Central Limit Theorem
 
