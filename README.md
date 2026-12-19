@@ -28,6 +28,68 @@ Its goal is to build a structured collection of knowledge that promotes conceptu
 - **Computational Tools:** Git, testing, Docker and workflow management.
 - **Biomedical Applications:** biomarkers, laboratory techniques and analytical method validation.
 
+## Sample Flashcards
+
+Real cards from the deck, one per core area. Each one asks you to interpret, predict or diagnose rather than recite a definition. Cards are written in Spanish.
+
+### 1. Biostatistics: interpreting p-values
+
+**Question:** Con p = 0,03, ¿cuáles de estas afirmaciones son **falsas**?
+- (a) H0 tiene un 3 % de probabilidad de ser cierta.
+- (b) Hay 97 % de probabilidad de que el efecto sea real.
+- (c) El efecto es grande.
+- (d) El resultado se replicará con 97 % de probabilidad.
+
+**Answer:** **Todas son falsas.**
+
+**Why:** El p-value se calcula **suponiendo** H0: es P(datos extremos | H0), no P(H0 | datos). Tampoco mide el tamaño del efecto ni la replicabilidad. Un sesgo o confusor también puede dar p pequeños.
+
+**English terms:** P-value misinterpretation. **Source:** Wasserstein RL, Lazar NA. 2016. The ASA statement on p-values. Am Stat 70:129. [doi:10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108) · Greenland S et al. 2016. Statistical tests, P values, confidence intervals, and power. Eur J Epidemiol 31:337. [doi:10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)
+
+### 2. Probability: the Central Limit Theorem
+
+**Question:** Los datos individuales son muy asimétricos. El Teorema Central del Límite, ¿qué dice que tiende a ser normal?
+
+**Answer:** La **distribución de la media muestral** (repitiendo el muestreo), no los datos individuales.
+
+**Why:** Con muestras independientes, varianza finita y n suficiente, las medias se agrupan de forma cada vez más simétrica alrededor de la media real. Cuánto es «suficiente» depende de la asimetría: «n ≥ 30» es solo una heurística.
+
+**English terms:** Central Limit Theorem (CLT), Sampling distribution. **Source:** Holmes S, Huber W. *Modern Statistics for Modern Biology*. Cambridge University Press, 2019.
+
+### 3. Bioinformatics: RNA-seq normalization
+
+**Question:** Tres genes: control = 10, 10, 80; tratado = 10, 10, **380**. Solo el tercero cambia en realidad. ¿Qué error produce normalizar por el total?
+
+**Answer:** Los genes 1 y 2 parecen **reprimidos** (de 10 % a 2,5 % del total) sin haber cambiado.
+
+**Why:** Es el **sesgo de composición**: un gen muy inducido acapara reads. TMM y median-of-ratios asumen que **la mayoría de genes no cambia** y son resistentes a ello. **Cuidado.** Si hay un cambio transcripcional global, ese supuesto falla; se requieren controles externos (spike-ins) u otro diseño.
+
+**English terms:** Composition bias. **Source:** Robinson MD, Oshlack A. 2010. Genome Biol 11:R25. [doi:10.1186/gb-2010-11-3-r25](https://doi.org/10.1186/gb-2010-11-3-r25) · Love MI, Huber W, Anders S. 2014. Genome Biol 15:550. [doi:10.1186/s13059-014-0550-8](https://doi.org/10.1186/s13059-014-0550-8). Viñeta de DESeq2.
+
+### 4. Python: NumPy broadcasting
+
+**Question:** Quieres centrar cada **gen** (fila) de una matriz genes × muestras. `X - X.mean(axis=1)` falla o resta mal. ¿Por qué y qué falta?
+
+**Answer:** La media tiene forma `(genes,)` y se alinea con la **última** dimensión (muestras). Falta `keepdims=True` para obtener `(genes, 1)`.
+
+**Why:** Broadcasting compara las formas de derecha a izquierda: cada dimensión debe ser igual o valer 1. **Cuidado.** Si genes == muestras, la versión errónea **no da error** y resta lo que no es.
+
+```python
+Xc = X - X.mean(axis=1, keepdims=True)  # (g, n) - (g, 1)
+```
+
+**English terms:** Broadcasting, keepdims. **Source:** Documentación de NumPy ([numpy.org/doc](https://numpy.org/doc)).
+
+### 5. Applied statistics: regression assumptions
+
+**Question:** Con n = 200, residuos algo asimétricos y varias medidas por sujeto tratadas como independientes, ¿qué problema es más grave para la inferencia?
+
+**Answer:** La **falta de independencia**.
+
+**Why:** Con n grande, la normalidad importa poco (el CLT ayuda) y una asimetría moderada apenas afecta. Una dependencia ignorada subestima los errores estándar y **no se arregla con más datos**.
+
+**English terms:** Non-independence, Robustness. **Source:** James G, Witten D, Hastie T, Tibshirani R. *An Introduction to Statistical Learning with Applications in Python*. Springer, 2023.
+
 ## Getting Started
 
 1. Install [Anki](https://apps.ankiweb.net/).
